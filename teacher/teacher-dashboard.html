@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard</title>
+
+<!-- <style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+body{
+  display:flex;
+  min-height:100vh;
+  background:#0b1220;
+  color:#e2e8f0;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:260px;
+  background:#020617;
+  padding:20px;
+  border-right:1px solid #1f2937;
+}
+
+.sidebar h2{
+  font-size:18px;
+  margin-bottom:20px;
+}
+
+#lectureList{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+#lectureList li{
+  background:#111827;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+  border:1px solid #1f2937;
+}
+
+/* ===== MAIN ===== */
+.main{
+  flex:1;
+  padding:20px;
+}
+
+/* ===== HEADER ===== */
+h2{
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+#welcome{
+  color:#94a3b8;
+  margin-bottom:20px;
+}
+
+/* ===== SECTION HEADINGS ===== */
+h3{
+  margin:20px 0 10px;
+  font-size:16px;
+  color:#cbd5e1;
+}
+
+/* ===== ANNOUNCEMENTS ===== */
+#teacherAnnouncementList{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:15px;
+}
+
+#teacherAnnouncementList li{
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #1f2937;
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* ===== HOMEWORK FORM ===== */
+form, div{
+  max-width:100%;
+}
+
+input, textarea, select{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  margin-bottom:10px;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#0b1220;
+  color:white;
+  outline:none;
+}
+
+textarea{
+  resize:none;
+  min-height:90px;
+}
+
+/* ===== BUTTON ===== */
+button{
+  padding:12px;
+  width:100%;
+  border:none;
+  border-radius:10px;
+  background:#14b8a6;
+  color:white;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#0ea5a0;
+  transform:translateY(-2px);
+}
+
+/* ===== HOMEWORK LIST ===== */
+#hwList,
+#hwSummaryList{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:15px;
+  margin-top:10px;
+}
+
+#hwList li,
+#hwSummaryList li{
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #1f2937;
+  font-size:13px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* TABLET */
+@media(max-width:900px){
+  body{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    display:flex;
+    overflow-x:auto;
+  }
+
+  #lectureList{
+    flex-direction:row;
+    overflow-x:auto;
+  }
+
+  #lectureList li{
+    min-width:180px;
+  }
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+  h2{
+    font-size:18px;
+  }
+
+  button{
+    font-size:14px;
+  }
+
+  #teacherAnnouncementList,
+  #hwList,
+  #hwSummaryList{
+    grid-template-columns:1fr;
+  }
+}
+</style> -->
+
+<!-- <style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+body{
+  display:flex;
+  min-height:100vh;
+  background:#0b1220;
+  color:#e2e8f0;
+  overflow-x:hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:260px;
+  background:#020617;
+  padding:20px;
+  border-right:1px solid #1f2937;
+  transition:0.3s ease;
+}
+
+.sidebar h2{
+  font-size:18px;
+  margin-bottom:15px;
+}
+
+/* lectures list */
+#lectureList{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+#lectureList li{
+  background:#111827;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+  border:1px solid #1f2937;
+  word-break:break-word;
+}
+
+/* ===== MAIN ===== */
+.main{
+  flex:1;
+  padding:20px;
+  min-width:0;
+}
+
+/* ===== HEADINGS ===== */
+h2{
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+#welcome{
+  color:#94a3b8;
+  margin-bottom:20px;
+}
+
+/* ===== ANNOUNCEMENTS GRID ===== */
+#teacherAnnouncementList{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;
+}
+
+#teacherAnnouncementList li{
+  background:#111827;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #1f2937;
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* ===== INPUTS ===== */
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#0b1220;
+  color:white;
+  outline:none;
+}
+
+/* textarea */
+textarea{
+  min-height:90px;
+  resize:none;
+}
+
+/* ===== BUTTON ===== */
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#14b8a6;
+  color:white;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  background:#0ea5a0;
+}
+
+/* ===== HOMEWORK LIST ===== */
+#hwList,
+#hwSummaryList{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;
+  margin-top:10px;
+}
+
+#hwList li,
+#hwSummaryList li{
+  background:#111827;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #1f2937;
+  font-size:13px;
+}
+
+/* =========================
+   RESPONSIVE BREAKPOINTS
+========================= */
+
+/* TABLET */
+@media(max-width:900px){
+
+  body{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    display:flex;
+    overflow-x:auto;
+    gap:10px;
+    padding:15px;
+  }
+
+  #lectureList{
+    flex-direction:row;
+    overflow-x:auto;
+  }
+
+  #lectureList li{
+    min-width:180px;
+    flex-shrink:0;
+  }
+
+  .main{
+    padding:15px;
+  }
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+  h2{
+    font-size:18px;
+  }
+
+  #teacherAnnouncementList,
+  #hwList,
+  #hwSummaryList{
+    grid-template-columns:1fr;
+  }
+
+  button{
+    font-size:14px;
+    padding:11px;
+  }
+
+  input,textarea,select{
+    font-size:14px;
+    padding:10px;
+  }
+}
+
+/* SMALL MOBILE */
+@media(max-width:400px){
+
+  .sidebar{
+    flex-direction:column;
+  }
+
+  #lectureList li{
+    min-width:100%;
+  }
+
+  h2{
+    font-size:16px;
+  }
+}
+</style> -->
+<style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+body{
+  display:flex;
+  min-height:100vh;
+  background:#0b1220;
+  color:#e2e8f0;
+  overflow-x:hidden;
+}
+
+/* ===== SIDEBAR (PRO LEVEL) ===== */
+.sidebar{
+  width:260px;
+  background:#020617;
+  border-right:1px solid #1f2937;
+  padding:18px;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+
+.sidebar h2{
+  font-size:16px;
+  margin-bottom:16px;
+  color:#14b8a6;
+}
+
+/* lectures as cards */
+#lectureList{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+#lectureList li{
+  background:#111827;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #1f2937;
+  font-size:13px;
+  transition:0.2s;
+}
+
+#lectureList li:hover{
+  transform:translateX(4px);
+  border-color:#14b8a6;
+}
+
+/* ===== MAIN ===== */
+.main{
+  flex:1;
+  padding:22px;
+  min-width:0;
+}
+
+/* ===== HEADER ===== */
+h2{
+  font-size:24px;
+  margin-bottom:6px;
+}
+
+#welcome{
+  color:#94a3b8;
+  margin-bottom:18px;
+}
+
+/* ===== SECTION TITLE ===== */
+h3{
+  font-size:14px;
+  margin:18px 0 10px;
+  color:#cbd5e1;
+  letter-spacing:0.3px;
+}
+
+/* ===== DASHBOARD CARDS STYLE ===== */
+#teacherAnnouncementList,
+#hwList,
+#hwSummaryList{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+}
+
+/* cards */
+#teacherAnnouncementList li,
+#hwList li,
+#hwSummaryList li{
+  background:#111827;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid #1f2937;
+  font-size:13px;
+  line-height:1.5;
+  transition:0.25s;
+}
+
+#teacherAnnouncementList li:hover,
+#hwList li:hover,
+#hwSummaryList li:hover{
+  transform:translateY(-4px);
+  border-color:#14b8a6;
+}
+
+/* ===== INPUT AREA (CARD STYLE) ===== */
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#0b1220;
+  color:white;
+  outline:none;
+  transition:0.2s;
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:#14b8a6;
+  box-shadow:0 0 0 3px rgba(20,184,166,0.1);
+}
+
+textarea{
+  min-height:90px;
+  resize:none;
+}
+
+/* ===== BUTTON ===== */
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#14b8a6,#0ea5a0);
+  color:white;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.25s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+}
+
+/* =========================
+   RESPONSIVE (REAL DASHBOARD)
+========================= */
+
+/* TABLET */
+@media(max-width:900px){
+
+  body{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+    display:flex;
+    flex-direction:row;
+    overflow-x:auto;
+    gap:10px;
+    padding:12px;
+  }
+
+  .sidebar h2{
+    display:none;
+  }
+
+  #lectureList{
+    flex-direction:row;
+  }
+
+  #lectureList li{
+    min-width:180px;
+    flex-shrink:0;
+  }
+
+  .main{
+    padding:16px;
+  }
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+  h2{
+    font-size:18px;
+  }
+
+  h3{
+    font-size:13px;
+  }
+
+  #teacherAnnouncementList,
+  #hwList,
+  #hwSummaryList{
+    grid-template-columns:1fr;
+  }
+
+  input,textarea,select{
+    font-size:14px;
+    padding:10px;
+  }
+
+  button{
+    font-size:14px;
+  }
+}
+
+/* SMALL MOBILE */
+@media(max-width:400px){
+
+  #lectureList li{
+    min-width:140px;
+  }
+
+  h2{
+    font-size:16px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Your Lectures</h2>
+  <ul id="lectureList"></ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h2>Teacher Dashboard</h2>
+<div id="welcome"></div>
+
+<h3>Announcements</h3>
+<ul id="teacherAnnouncementList"></ul>
+
+<h3>Homework Management</h3>
+
+<div>
+  <input type="text" id="hwTitle" placeholder="Homework Title">
+  <textarea id="hwDescription" placeholder="Description"></textarea>
+  <input type="number" id="hwClass" placeholder="Class Number">
+  <input type="date" id="hwDate">
+  <button onclick="addHomework()">Add Homework</button>
+</div>
+
+<h3>View Homework by Class</h3>
+<select id="classSelect" onchange="filterHomework()">
+  <option value="">Select Class</option>
+</select>
+
+<ul id="hwList"></ul>
+
+<h3>Assigned Homework Summary</h3>
+<ul id="hwSummaryList"></ul>
+
+</div>
+
+<script src="teacher-homework.js"></script>
+<script src="teacher-dashboard.js"></script>
+
+<script>
+const teacherAnnouncementList = document.getElementById("teacherAnnouncementList");
+const announcements = JSON.parse(localStorage.getItem("announcements")) || [];
+
+if (announcements.length === 0) {
+  teacherAnnouncementList.innerHTML = "<li>No announcements</li>";
+} else {
+  announcements.forEach(a => {
+    const li = document.createElement("li");
+    li.innerHTML = `<strong>${a.title}</strong><br>${a.date} ${a.time}<br>${a.description}`;
+    teacherAnnouncementList.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>

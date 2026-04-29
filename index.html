@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School Management System</title>
+    <!-- <style>
+      body {
+        position: relative;
+        overflow: hidden;
+        background-color: #ffffff;
+        transition: opacity 2s;
+        opacity: 1;
+      }
+      body.fade-out{
+        opacity: 0;
+      }
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      #divone {
+        position: absolute;
+        height: 40vh;
+        width: 40vw;
+        border-radius: 50%;
+        background-color: #28c2a0;
+        margin-left: -20%;
+        margin-top: -10%;
+      }
+      #image-box {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        margin-bottom: 0;
+      }
+      #text-div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+      h2 {
+        color: blue;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+      }
+      p {
+        color: #28c2a0;
+        font-size: 25px;
+      }
+      #last-div{
+        height: 20%;
+        width: 100%;
+        background-color: blue;
+        margin-bottom: -5%;
+        margin-top: 39px;
+         border-top-left-radius: 80%;   /* top-left corner */
+    border-top-right-radius: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+      }
+      #last-div p {
+        font-size: 25px;
+        color: white;
+      }
+     
+    </style> -->
+ 
+ <!-- <style>
+  * {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  position: relative;
+  overflow: hidden;
+  background: #0f172a;
+  color: #fff;
+  transition: opacity 1.2s ease;
+}
+
+body.fade-out {
+  opacity: 0;
+}
+
+/* ===== BACKGROUND SHAPE ===== */
+#divone {
+  position: absolute;
+  height: 400px;
+  width: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #28c2a0, #1ea88a);
+  top: -120px;
+  left: -120px;
+  filter: blur(40px);
+  opacity: 0.6;
+}
+
+/* ===== CENTER CONTAINER ===== */
+#image-box {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+/* ===== LOGO CARD ===== */
+#logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1e293b;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* LOGO IMAGE */
+#logo img {
+  width: 90px;
+  margin-bottom: 15px;
+}
+
+/* TEXT */
+#text-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h2 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+#text-div p {
+  color: #28c2a0;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* ===== FOOTER CURVE ===== */
+#last-div {
+  position: absolute;
+  bottom: 0;
+  height: 120px;
+  width: 100%;
+  background: linear-gradient(135deg, #28c2a0, #1ea88a);
+  border-top-left-radius: 60% 80px;
+  border-top-right-radius: 60% 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#last-div p {
+  font-size: 14px;
+  color: white;
+  opacity: 0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* tablet */
+@media (max-width: 768px) {
+  #logo {
+    padding: 30px 20px;
+  }
+
+  #logo img {
+    width: 70px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  #text-div p {
+    font-size: 11px;
+  }
+}
+
+/* mobile */
+@media (max-width: 480px) {
+  #logo {
+    padding: 25px 15px;
+    border-radius: 16px;
+  }
+
+  #logo img {
+    width: 60px;
+  }
+
+  h2 {
+    font-size: 14px;
+  }
+
+  #text-div p {
+    font-size: 10px;
+  }
+
+  #last-div {
+    height: 90px;
+  }
+
+  #last-div p {
+    font-size: 12px;
+  }
+}
+ </style> -->
+  
+<style>
+  * {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #0f172a;
+  color: #fff;
+  transition: opacity 1s ease;
+}
+
+body.fade-out {
+  opacity: 0;
+}
+
+/* ===== BACKGROUND SHAPE ===== */
+#divone {
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  max-width: 500px;
+  max-height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #28c2a0, #1ea88a);
+  top: -20%;
+  left: -20%;
+  filter: blur(60px);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+/* ===== MAIN CENTER ===== */
+#image-box {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+}
+
+/* ===== LOGO CARD ===== */
+#logo {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1e293b;
+  padding: 30px 20px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+}
+
+/* IMAGE */
+#logo img {
+  width: 80px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+/* TEXT */
+#text-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+h2 {
+  font-size: clamp(16px, 2.5vw, 20px);
+  font-weight: 600;
+}
+
+#text-div p {
+  font-size: clamp(10px, 2vw, 13px);
+  color: #28c2a0;
+  letter-spacing: 2px;
+}
+
+/* ===== FOOTER ===== */
+#last-div {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(135deg, #28c2a0, #1ea88a);
+  border-top-left-radius: 60% 80px;
+  border-top-right-radius: 60% 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#last-div p {
+  font-size: clamp(12px, 2vw, 14px);
+  opacity: 0.9;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* small phones */
+@media (max-width: 400px) {
+  #logo {
+    padding: 25px 15px;
+  }
+
+  #logo img {
+    width: 60px;
+  }
+
+  #last-div {
+    height: 80px;
+  }
+}
+
+/* tablets */
+@media (min-width: 768px) {
+  #logo {
+    max-width: 380px;
+    padding: 40px 30px;
+  }
+
+  #logo img {
+    width: 100px;
+  }
+
+  #last-div {
+    height: 120px;
+  }
+}
+
+/* large screens */
+@media (min-width: 1200px) {
+  #logo {
+    max-width: 420px;
+    padding: 50px 35px;
+  }
+
+  #logo img {
+    width: 110px;
+  }
+}
+</style>
+</head>
+  <body>
+    <div id="divone"></div>
+    <div id="image-box">
+      <div id="logo">
+        <img src="Rectangle@2x.png" alt="logo-image" />
+        <div id="text-div">
+          <h2>CREATIVE READERS</h2>
+          <p>PUBLICATION</p>
+        </div>
+      </div>
+        <div id="last-div"> 
+          <p>Made By Binary Brains </p>
+        </div>
+    </div>
+  <script>
+ 
+ window.onload = function (){
+  setTimeout(function(){
+    document.body.classList.add('fade-out');
+    setTimeout(function(){
+      window.location.href = "logins.html";
+    },2000)
+  },3000)
+ }
+  </script>
+  </body>
+</html>

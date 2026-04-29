@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+  </head>
+  <!-- <style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    h2{
+        background-color: navy;
+        text-align: center;
+        color: white;
+        height: 8vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    #studentInfo{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        margin-top: 2%;
+    }
+    h3{
+        margin-top: 2%;
+        margin-bottom: 2%;
+    }
+  </style> -->
+  
+  <style>
+    *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+body{
+  background:#0b1220;
+  color:#e2e8f0;
+  min-height:100vh;
+}
+
+/* ===== HEADER ===== */
+h2{
+  background:linear-gradient(135deg,#14b8a6,#0ea5a0);
+  color:white;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== MAIN GRID ===== */
+#studentInfo{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  padding:20px;
+}
+
+/* info cards */
+#studentInfo div{
+  background:#111827;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid #1f2937;
+  font-size:13px;
+  transition:0.25s;
+}
+
+#studentInfo div:hover{
+  transform:translateY(-4px);
+  border-color:#14b8a6;
+}
+
+/* ===== SECTION TITLE ===== */
+h3{
+  margin:20px 20px 10px;
+  font-size:14px;
+  color:#94a3b8;
+}
+
+/* ===== HOMEWORK LIST ===== */
+#homeworkList,
+#studentNotifications{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:12px;
+  padding:0 20px;
+}
+
+/* cards */
+#homeworkList li,
+#studentNotifications li{
+  background:#111827;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid #1f2937;
+  font-size:13px;
+  line-height:1.5;
+  transition:0.2s;
+}
+
+#homeworkList li:hover,
+#studentNotifications li:hover{
+  transform:translateY(-3px);
+  border-color:#14b8a6;
+}
+
+/* ===== COMPLAINT BOX ===== */
+textarea{
+  width:calc(100% - 40px);
+  margin:0 20px;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #334155;
+  background:#0b1220;
+  color:white;
+  min-height:100px;
+  resize:none;
+  outline:none;
+  transition:0.2s;
+}
+
+textarea:focus{
+  border-color:#14b8a6;
+  box-shadow:0 0 0 3px rgba(20,184,166,0.1);
+}
+
+/* button */
+button{
+  margin:10px 20px;
+  padding:12px;
+  width:calc(100% - 40px);
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#14b8a6,#0ea5a0);
+  color:white;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* tablet */
+@media(max-width:768px){
+
+  #studentInfo{
+    grid-template-columns:1fr;
+  }
+
+  #homeworkList,
+  #studentNotifications{
+    grid-template-columns:1fr;
+  }
+}
+
+/* mobile */
+@media(max-width:480px){
+
+  h2{
+    font-size:16px;
+    height:55px;
+  }
+
+  textarea,
+  button{
+    width:calc(100% - 30px);
+    margin:10px 15px;
+  }
+
+  h3{
+    margin-left:15px;
+  }
+}
+  </style>
+  <body>
+    <h2>Student Dashboard</h2>
+
+    <div id="studentInfo"></div>
+
+    <h3>Homework for Your Class</h3>
+    <ul id="homeworkList"></ul>
+    <h3>Submit a Complaint</h3>
+    <div >
+      <textarea
+        id="complaintText"
+        placeholder="Write your complaint here"
+      ></textarea
+      ><br /><br />
+      <button onclick="submitComplaint()">Submit Complaint</button>
+    </div>
+
+    <h3>Your Notifications</h3>
+    <ul id="studentNotifications"></ul>
+
+    <script src="student-dashboard.js"></script>
+    <script src="student-complaints.js"></script>
+  </body>
+</html>

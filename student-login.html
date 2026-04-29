@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <!-- <style>
+                body{
+  transition: opacity 0.6s ease;
+}
+
+body.fade-out{
+  opacity: 0;
+}
+          h2{
+            text-align: center;
+            margin-top: 10%;
+            background-color: navy;
+            padding: 1%;
+            color: white;
+            display: inline-block;
+            margin-left: 44%;
+            border-radius: 5%;
+        }
+    #login-form{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    #login-form label {
+        margin-right: 16%;
+        margin-top: 0.5%;
+    }
+    
+    #login-form input{
+        padding: 0.5rem;
+        border: none;
+        border-bottom: 2px solid gray;
+        background-color: white;
+        margin-top: 0.5%;
+        margin-bottom: 0.3%;
+        width: 20%;
+    }
+    #login-form button{
+        padding: 0.5rem;
+        width: 9%;
+        margin-top: 1%;
+        border-radius: 3%;
+        border: none;
+        background-color: navy;
+        color: white;
+        cursor: pointer;
+         transition: transform 0.3s ease;
+    }
+    #login-form button:hover{
+  transform: scale(1.08); /* thora sa bara */
+}
+    </style> -->
+<style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top,#0f172a,#020617);
+  color:#fff;
+  transition:opacity 0.6s ease;
+}
+
+/* fade effect */
+body.fade-out{
+  opacity:0;
+}
+
+/* ===== LOGIN CARD ===== */
+#login-form{
+  width:100%;
+  max-width:360px;
+  background:rgba(17,24,39,0.85);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:28px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* TITLE */
+h2{
+  position:absolute;
+  top:40px;
+  font-size:22px;
+  font-weight:600;
+  color:#14b8a6;
+}
+
+/* LABEL */
+label{
+  font-size:12px;
+  color:#94a3b8;
+  margin-top:8px;
+}
+
+/* INPUT */
+input{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#0b1220;
+  color:#fff;
+  outline:none;
+  transition:0.2s;
+}
+
+input:focus{
+  border-color:#14b8a6;
+  box-shadow:0 0 0 3px rgba(20,184,166,0.15);
+}
+
+/* BUTTON */
+button{
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#14b8a6,#0ea5a0);
+  color:white;
+  font-weight:500;
+  cursor:pointer;
+  transition:0.25s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  #login-form{
+    margin:20px;
+    padding:20px;
+  }
+
+  h2{
+    font-size:18px;
+  }
+}
+</style>
+  </head>
+<body>
+    <h2>Student Login</h2>
+    <form id="login-form">
+        <label for="name"><b>Name</b></label>
+        <input type="text" id="name">
+        <label for="rollNumber"><b>Roll Number</b></label>
+        <input type="text" id="rollNumber">
+        <button type="button" onclick="loginStudent()">Login</button>
+    </form>
+   <script>
+      function fadeAndRedirect(url){
+    document.body.classList.add("fade-out");
+    setTimeout(() => {
+      window.location.href = url;
+    }, 600); // CSS transition time ke barabar
+  }
+    function loginStudent() {
+  const name = document.getElementById("name").value.trim();
+  const roll = document.getElementById("rollNumber").value.trim();
+
+  if (!name || !roll) {
+    alert("Please enter both Name and Roll Number");
+    return;
+  }
+
+  const students = JSON.parse(localStorage.getItem("students")) || [];
+
+  // Match student with name and roll
+  const student = students.find(s => s.name.toLowerCase() === name.toLowerCase() && s.rollNumber == roll);
+
+  if (!student) {
+    alert("Invalid name or roll number");
+    return;
+  }
+
+  // Save student session
+  sessionStorage.setItem("loggedInStudent", JSON.stringify(student));
+
+  // Redirect to student dashboard
+  fadeAndRedirect("student/student-dashboard.html")
+}
+
+   </script> 
+</body>
+</html>
